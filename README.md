@@ -1,26 +1,39 @@
 # Computational Neuroscience Self-Study
 
-This is a repository of my personal projects in my self-study of the techniques used in computational neuroscience, particularly ML and DL topics applied to visual system modeling. 
+Personal projects where I learn the methods of computational neuroscience from the ground up: machine learning and deep learning models applied to neural data.
 
-## Projects
+## Method
 
-Each module in the syllabus PDF is represented by a Python notebook file. It started with a mathematical derivation and 1 or 2 research papers. Then I implement a model in Numpy, the equivalent in PyTorch, and perform some analysis when applied to the brain. 
+Each module follows the same steps:
 
-1. Module 1: Linear Readouts
-2. Module 2: Convolutions, Receptive Fields, and Regularizations
-3. Population Geometry and Dimensionality Reduction
-4. LN and GLM (Neural Encoding) Models
-5. Representational Similarity Analysis
+1. Derive the math by hand, guided by one or two papers.
+2. Build the model in NumPy.
+3. Rebuild it in PyTorch.
+4. Analyze it against neural data (real or simulated).
 
-I paired these projects with readings of relevant sections of _Elements of Statistical Learning_ and _Deep Learning Book_.
+I pair each module with chapters from *The Elements of Statistical Learning* (ESL) and the *Deep Learning Book* (DLB).
+
+## Modules
+
+| # | Topic | Result |
+|---|-------|--------|
+| 1 | Linear readouts | Extract CNN layer activations and fit sklearn.linear_model.Ridge to measure linear decodability |
+| 2 | Convolutions, receptive fields, regularization | Build a 3-layer CNN on CIFAR-10 in PyTorch |
+| 3 | Population geometry and dimensionality reduction |Run PCA on layer activations; plot eigenspectrum decay to evaluate population manifold dimensionality |
+| 4 | LN and GLM encoding models | Fit a Poisson GLM to simulated spike trains; recovered the true filter and bias within noise |
+| 5 | Representational similarity analysis | Compute Spearman rank correlation between RDMs to measure brain-model alignment. |
 
 ## Usage
 
-On my MacOS, homebrew prevents me from just running `pip install` globally because it's bad practice. I would have to append `--break-system-packages` to override this default. 
-I instead use a Python virtual environment to install the packages called `mldlenv` using these commands:
+Create a virtual environment so the packages stay out of your system Python:
+
 ```bash
 python3 -m venv mldlenv
 source mldlenv/bin/activate
-pip install [reportlab]
+pip install -r requirements.txt
+jupyter notebook
 ```
 
+On macOS with Homebrew, a global `pip install` fails by design. Use the virtual environment instead of overriding it.
+
+Tested on Python [version].
