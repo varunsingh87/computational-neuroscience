@@ -36,4 +36,4 @@ jupyter notebook
 
 On macOS with Homebrew, a global `pip install` fails by design. Use the virtual environment instead of overriding it.
 
-Tested on Python [version].
+Tested on Python 3.
